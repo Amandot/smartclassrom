@@ -17,77 +17,88 @@
     <!-- Navigation -->
     <nav class="bg-white/80 backdrop-blur-md shadow-lg border-b border-gray-200 sticky top-0 z-40" x-data="{ mobileMenuOpen: false }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
+            <div class="flex items-center justify-between h-16">
                 <!-- Logo -->
-                <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-3 flex-shrink-0">
                     <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
                         <i class="fas fa-calendar-alt text-white text-lg"></i>
                     </div>
-                    <div class="hidden md:block">
-                        <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                            Smart Classroom Scheduler
-                        </h1>
-                    </div>
+                    <h1 class="text-sm md:text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent whitespace-nowrap">
+                        Smart Classroom Scheduler
+                    </h1>
                 </div>
-                
+
                 <!-- Desktop Navigation -->
-                <div class="hidden md:flex items-center space-x-1">
-                    <a href="/dashboard" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
-                        <i class="fas fa-tachometer-alt"></i>
-                        <span>Dashboard</span>
+                <div class="hidden lg:flex items-center space-x-1 flex-shrink-0">
+                    <a href="/dashboard" class="px-2 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-1">
+                        <i class="fas fa-tachometer-alt text-sm"></i>
+                        <span class="text-sm">Dashboard</span>
                     </a>
-                    <a href="/classrooms" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
-                        <i class="fas fa-door-open"></i>
-                        <span>Classrooms</span>
+                    <a href="/classrooms" class="px-2 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-1">
+                        <i class="fas fa-door-open text-sm"></i>
+                        <span class="text-sm">Rooms</span>
                     </a>
-                    <a href="/faculty" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
-                        <i class="fas fa-chalkboard-teacher"></i>
-                        <span>Faculty</span>
+                    <a href="/faculty" class="px-2 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-1">
+                        <i class="fas fa-chalkboard-teacher text-sm"></i>
+                        <span class="text-sm">Faculty</span>
                     </a>
-                    <a href="/subjects" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
-                        <i class="fas fa-book"></i>
-                        <span>Subjects</span>
+                    <a href="/subjects" class="px-2 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-1">
+                        <i class="fas fa-book text-sm"></i>
+                        <span class="text-sm">Subjects</span>
                     </a>
-                    <a href="/batches" class="px-4 py-2 rounded-lg text-blue-600 bg-blue-50 font-medium flex items-center space-x-2">
-                        <i class="fas fa-users"></i>
-                        <span>Batches</span>
+                    <a href="/batches" class="px-2 py-2 rounded-lg text-blue-600 bg-blue-50 font-medium flex items-center space-x-1">
+                        <i class="fas fa-users text-sm"></i>
+                        <span class="text-sm">Batches</span>
                     </a>
-                    <a href="/generate-timetable" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
-                        <i class="fas fa-magic"></i>
-                        <span>Generate</span>
+                    <a href="/generate-timetable" class="px-2 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-1">
+                        <i class="fas fa-magic text-sm"></i>
+                        <span class="text-sm">Generate</span>
                     </a>
-                    <a href="/view-timetables" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
-                        <i class="fas fa-table"></i>
-                        <span>Timetables</span>
+                    <a href="/view-timetables" class="px-2 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-1">
+                        <i class="fas fa-table text-sm"></i>
+                        <span class="text-sm">Tables</span>
                     </a>
                 </div>
-                
+
                 <!-- User Menu -->
-                <div class="flex items-center space-x-4">
-                    <div class="hidden md:flex items-center space-x-3">
-                        <div class="text-sm text-gray-600">
-                            Welcome, <span class="font-semibold text-gray-900">admin</span>
+                <div class="flex items-center space-x-2 flex-shrink-0">
+                    <!-- User Info Container -->
+                    <div class="hidden md:flex items-center bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl px-3 py-2 space-x-2 border border-blue-100">
+                        <div class="w-7 h-7 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white text-xs"></i>
                         </div>
-                        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
-                            <i class="fas fa-user text-white text-sm"></i>
+                        <div class="text-xs">
+                            <span class="text-gray-600">Welcome,</span>
+                            <span class="font-semibold text-gray-900 ml-1">admin</span>
                         </div>
                     </div>
-                    <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center space-x-2">
-                        <i class="fas fa-sign-out-alt"></i>
-                        <span class="hidden md:inline">Logout</span>
+                    <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white px-3 py-2 rounded-lg transition-colors duration-200 flex items-center space-x-1 shadow-md hover:shadow-lg">
+                        <i class="fas fa-sign-out-alt text-sm"></i>
+                        <span class="hidden lg:inline text-sm">Logout</span>
                     </a>
-                    
+
                     <!-- Mobile menu button -->
-                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
                         <i class="fas fa-bars" x-show="!mobileMenuOpen"></i>
                         <i class="fas fa-times" x-show="mobileMenuOpen"></i>
                     </button>
                 </div>
             </div>
-            
+
             <!-- Mobile Navigation -->
-            <div x-show="mobileMenuOpen" x-transition class="md:hidden py-4 border-t border-gray-200">
-                <div class="space-y-2">
+            <div x-show="mobileMenuOpen" x-transition class="lg:hidden py-4 border-t border-gray-200">
+                <!-- Mobile User Info -->
+                <div class="flex items-center bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl px-4 py-3 mx-4 mb-4 space-x-3 border border-blue-100">
+                    <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white text-sm"></i>
+                    </div>
+                    <div class="text-sm">
+                        <span class="text-gray-600">Welcome,</span>
+                        <span class="font-semibold text-gray-900 ml-1">admin</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2 px-4">
                     <a href="/dashboard" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
                         <i class="fas fa-tachometer-alt mr-3"></i>Dashboard
                     </a>
@@ -141,7 +152,7 @@
                     </div>
                     <h2 class="text-2xl font-bold text-gray-900">Add New Batch</h2>
                 </div>
-                
+
                 <form method="POST" action="/batches" @submit="handleSubmit">
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         <!-- Batch Name -->
@@ -153,7 +164,7 @@
                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
                                    placeholder="e.g., CS2027">
                         </div>
-                        
+
                         <!-- Year -->
                         <div>
                             <label for="year" class="block text-sm font-semibold text-gray-700 mb-2">
@@ -169,7 +180,7 @@
                                 <option value="2028">2028</option>
                             </select>
                         </div>
-                        
+
                         <!-- Semester -->
                         <div>
                             <label for="semester" class="block text-sm font-semibold text-gray-700 mb-2">
@@ -188,7 +199,7 @@
                                 <option value="8">Semester 8</option>
                             </select>
                         </div>
-                        
+
                         <!-- Student Count -->
                         <div>
                             <label for="studentCount" class="block text-sm font-semibold text-gray-700 mb-2">
@@ -198,7 +209,7 @@
                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
                                    placeholder="e.g., 30">
                         </div>
-                        
+
                         <!-- Subjects -->
                         <div class="md:col-span-2">
                             <label class="block text-sm font-semibold text-gray-700 mb-2">
@@ -207,7 +218,7 @@
                             <div class="grid grid-cols-2 md:grid-cols-3 gap-3 max-h-40 overflow-y-auto border border-gray-300 rounded-xl p-4">
                                 <% subjects.forEach(subject => { %>
                                     <label class="flex items-center">
-                                        <input type="checkbox" name="subjects" value="<%= subject.id %>" 
+                                        <input type="checkbox" name="subjects" value="<%= subject.id %>"
                                                class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
                                         <span class="ml-2 text-sm text-gray-700"><%= subject.name %></span>
                                     </label>
@@ -215,7 +226,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="mt-6">
                         <button type="submit" :disabled="loading"
                                 class="bg-gradient-to-r from-orange-600 to-red-600 text-white px-8 py-3 rounded-xl font-semibold hover:from-orange-700 hover:to-red-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
@@ -233,7 +244,7 @@
             <!-- Batches Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="200">
                 <% batches.forEach((batch, index) => { %>
-                    <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1" 
+                    <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
                          data-aos="fade-up" data-aos-delay="<%= (index + 1) * 100 %>">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex items-center">
@@ -250,7 +261,7 @@
                                 <div class="text-xs text-gray-500">Students</div>
                             </div>
                         </div>
-                        
+
                         <div class="mb-4">
                             <div class="flex items-center justify-between mb-2">
                                 <span class="text-sm font-semibold text-gray-700">Academic Year</span>
@@ -259,11 +270,11 @@
                                 </span>
                             </div>
                             <div class="w-full bg-gray-200 rounded-full h-2">
-                                <div class="bg-gradient-to-r from-orange-500 to-red-500 h-2 rounded-full" 
+                                <div class="bg-gradient-to-r from-orange-500 to-red-500 h-2 rounded-full"
                                      style="width: <%= (batch.semester / 8) * 100 %>%"></div>
                             </div>
                         </div>
-                        
+
                         <div class="mb-4">
                             <h4 class="text-sm font-semibold text-gray-700 mb-2">Subjects</h4>
                             <div class="flex flex-wrap gap-2">
@@ -286,7 +297,7 @@
                                 <% } %>
                             </div>
                         </div>
-                        
+
                         <div class="flex items-center justify-between">
                             <div class="flex items-center text-sm text-gray-600">
                                 <i class="fas fa-user-graduate mr-1"></i>
@@ -325,21 +336,21 @@
         function batchManager() {
             return {
                 loading: false,
-                
+
                 handleSubmit(e) {
                     this.loading = true;
                     // Form will submit normally
                 },
-                
+
                 scrollToForm() {
-                    document.querySelector('form').scrollIntoView({ 
+                    document.querySelector('form').scrollIntoView({
                         behavior: 'smooth',
                         block: 'start'
                     });
                 }
             }
         }
-        
+
         // Initialize AOS
         AOS.init({
             duration: 800,
