@@ -1,0 +1,49 @@
+[
+  {
+    "id": "1757901000001",
+    "facultyId": "1757841329020",
+    "facultyName": "Dr. Smith",
+    "date": "2024-12-28",
+    "timeSlots": ["09:00-10:00", "10:00-11:00"],
+    "reason": "Medical appointment",
+    "status": "pending",
+    "substituteAssigned": null,
+    "substituteName": null,
+    "reportedAt": "2024-12-27T10:30:00.000Z",
+    "affectedClasses": [
+      {
+        "batchId": "1757841400001",
+        "batchName": "CS-2024-A",
+        "subject": "Mathematics",
+        "timeSlot": "09:00-10:00",
+        "classroom": "Lecture Hall A"
+      }
+    ]
+  },
+  {
+    "id": "1757901000002",
+    "facultyId": "1757841355797",
+    "facultyName": "Prof. Johnson",
+    "date": "2024-12-29",
+    "timeSlots": ["14:30-15:30"],
+    "reason": "Conference attendance",
+    "status": "substituted",
+    "substituteAssigned": "1757842160275",
+    "substituteName": "Dr. Brown",
+    "reportedAt": "2024-12-28T08:00:00.000Z",
+    "affectedClasses": [
+      {
+        "batchId": "1757841400002",
+        "batchName": "PHY-2024-B",
+        "subject": "Physics",
+        "timeSlot": "14:30-15:30",
+        "classroom": "Physics Lab"
+      }
+    ],
+    "substitutionDetails": {
+      "assignedAt": "2024-12-28T08:15:00.000Z",
+      "autoAssigned": true,
+      "notes": "Automatically assigned based on subject expertise and availability"
+    }
+  }
+]

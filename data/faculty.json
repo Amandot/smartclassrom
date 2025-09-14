@@ -3,62 +3,65 @@
     "id": "1757841329020",
     "name": "Dr. Smith",
     "email": "smith@university.edu",
-    "subjects": [
-      "Mathematics",
-      "Statistics"
-    ],
+    "subjects": ["Mathematics", "Statistics"],
     "maxHoursPerDay": 4,
-    "availableDays": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday"
-    ]
+    "availableDays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "isSubstitute": true,
+    "substituteSubjects": ["Mathematics", "Statistics", "Basic Physics"],
+    "substitutePriority": 1,
+    "maxSubstituteHours": 2
   },
   {
     "id": "1757841355797",
     "name": "Prof. Johnson",
     "email": "johnson@university.edu",
-    "subjects": [
-      "Physics",
-      "Mechanics"
-    ],
+    "subjects": ["Physics", "Mechanics"],
     "maxHoursPerDay": 3,
-    "availableDays": [
-      "Monday",
-      "Wednesday",
-      "Friday"
-    ]
+    "availableDays": ["Monday", "Wednesday", "Friday"],
+    "isSubstitute": false,
+    "substituteSubjects": [],
+    "substitutePriority": 0,
+    "maxSubstituteHours": 0
   },
   {
     "id": "1757842160275",
     "name": "Dr. Brown",
     "email": "brown@university.edu",
-    "subjects": [
-      "Computer Science",
-      "Programming"
-    ],
+    "subjects": ["Computer Science", "Programming"],
     "maxHoursPerDay": 4,
-    "availableDays": [
-      "Tuesday",
-      "Thursday",
-      "Friday"
-    ]
+    "availableDays": ["Tuesday", "Thursday", "Friday"],
+    "isSubstitute": true,
+    "substituteSubjects": [
+      "Computer Science",
+      "Programming",
+      "Mathematics",
+      "Physics"
+    ],
+    "substitutePriority": 2,
+    "maxSubstituteHours": 3
   },
   {
     "id": "1757842160276",
     "name": "Prof. Davis",
     "email": "davis@university.edu",
-    "subjects": [
-      "Chemistry",
-      "Organic Chemistry"
-    ],
+    "subjects": ["Chemistry", "Organic Chemistry"],
     "maxHoursPerDay": 3,
-    "availableDays": [
-      "Monday",
-      "Tuesday",
-      "Thursday"
-    ]
+    "availableDays": ["Monday", "Tuesday", "Thursday"],
+    "isSubstitute": true,
+    "substituteSubjects": ["Chemistry", "Organic Chemistry", "Basic Physics"],
+    "substitutePriority": 1,
+    "maxSubstituteHours": 2
+  },
+  {
+    "id": "1757842160277",
+    "name": "Dr. Wilson",
+    "email": "wilson@university.edu",
+    "subjects": ["English", "Literature"],
+    "maxHoursPerDay": 4,
+    "availableDays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "isSubstitute": true,
+    "substituteSubjects": ["English", "Literature", "History", "Philosophy"],
+    "substitutePriority": 1,
+    "maxSubstituteHours": 4
   }
 ]

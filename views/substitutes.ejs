@@ -1,0 +1,443 @@
+<% include('layout', { title: 'Substitute Teachers' }) %>
+
+<div class="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-purple-50 py-8">
+    <div class="container mx-auto px-4">
+        <!-- Header -->
+        <div class="mb-8 text-center">
+            <h1 class="text-4xl font-bold bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent mb-4">
+                Substitute Teachers
+            </h1>
+            <p class="text-gray-600 text-lg">
+                Manage substitute teachers and view their assignments
+            </p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                <div class="text-3xl font-bold text-green-600 mb-2">
+                    <%= substitutes.length %>
+                </div>
+                <div class="text-gray-600">Total Substitutes</div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                <div class="text-3xl font-bold text-blue-600 mb-2">
+                    <%= substitutes.filter(s => s.substitutePriority === 1).length %>
+                </div>
+                <div class="text-gray-600">Priority Level 1</div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                <div class="text-3xl font-bold text-orange-600 mb-2">
+                    <%= absences.filter(a => a.status === 'substituted').length %>
+                </div>
+                <div class="text-gray-600">Active Assignments</div>
+            </div>
+            <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+                <div class="text-3xl font-bold text-purple-600 mb-2">
+                    <%= Math.round(substitutes.reduce((sum, s) => sum + s.maxSubstituteHours, 0) / substitutes.length) || 0 %>
+                </div>
+                <div class="text-gray-600">Avg. Hours/Day</div>
+            </div>
+        </div>
+
+        <!-- Available Substitutes -->
+        <div class="bg-white rounded-xl shadow-lg mb-8">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-800">Available Substitute Teachers</h2>
+            </div>
+
+            <div class="p-6">
+                <% if (substitutes.length === 0) { %>
+                    <div class="text-center py-12">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+                        </svg>
+                        <h3 class="mt-2 text-sm font-medium text-gray-900">No substitute teachers available</h3>
+                        <p class="mt-1 text-sm text-gray-500">Add substitute teachers in the Faculty Management section.</p>
+                    </div>
+                <% } else { %>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <% substitutes.forEach(substitute => {
+                            const activeAssignments = absences.filter(a =>
+                                a.substituteAssigned === substitute.id &&
+                                a.status === 'substituted' &&
+                                new Date(a.date) >= new Date()
+                            );
+                        %>
+                            <div class="bg-gradient-to-r from-green-100 to-blue-100 rounded-lg p-6 border border-gray-200 hover:shadow-lg transition-all duration-200">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-800 mb-1">
+                                            <%= substitute.name %>
+                                        </h3>
+                                        <p class="text-sm text-gray-600">
+                                            <%= substitute.email %>
+                                        </p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                            <%= substitute.substitutePriority === 1 ? 'bg-green-100 text-green-800' :
+                                                substitute.substitutePriority === 2 ? 'bg-blue-100 text-blue-800' :
+                                                'bg-gray-100 text-gray-800' %>">
+                                            Priority <%= substitute.substitutePriority %>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h4 class="text-sm font-medium text-gray-700 mb-2">Primary Subjects:</h4>
+                                    <div class="flex flex-wrap gap-1">
+                                        <% substitute.subjects.forEach(subject => { %>
+                                            <span class="inline-block bg-blue-200 text-blue-800 text-xs px-2 py-1 rounded-full">
+                                                <%= subject %>
+                                            </span>
+                                        <% }); %>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h4 class="text-sm font-medium text-gray-700 mb-2">Can Substitute:</h4>
+                                    <div class="flex flex-wrap gap-1">
+                                        <% substitute.substituteSubjects.forEach(subject => { %>
+                                            <span class="inline-block bg-green-200 text-green-800 text-xs px-2 py-1 rounded-full">
+                                                <%= subject %>
+                                            </span>
+                                        <% }); %>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h4 class="text-sm font-medium text-gray-700 mb-2">Available Days:</h4>
+                                    <div class="flex flex-wrap gap-1">
+                                        <% substitute.availableDays.forEach(day => { %>
+                                            <span class="inline-block bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded-full">
+                                                <%= day.substring(0, 3) %>
+                                            </span>
+                                        <% }); %>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-4 mb-4 text-sm">
+                                    <div>
+                                        <span class="text-gray-500">Max Hours/Day:</span>
+                                        <span class="font-medium text-gray-800"><%= substitute.maxSubstituteHours %></span>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500">Active Assignments:</span>
+                                        <span class="font-medium text-gray-800"><%= activeAssignments.length %></span>
+                                    </div>
+                                </div>
+
+                                <% if (activeAssignments.length > 0) { %>
+                                    <div class="border-t pt-4">
+                                        <h4 class="text-sm font-medium text-gray-700 mb-2">Current Assignments:</h4>
+                                        <div class="space-y-2">
+                                            <% activeAssignments.slice(0, 2).forEach(assignment => { %>
+                                                <div class="bg-white rounded p-2 text-xs">
+                                                    <div class="font-medium text-gray-800">
+                                                        <%= new Date(assignment.date).toLocaleDateString('en-US', {
+                                                            weekday: 'short',
+                                                            month: 'short',
+                                                            day: 'numeric'
+                                                        }) %>
+                                                    </div>
+                                                    <div class="text-gray-600">
+                                                        <%= assignment.timeSlots.join(', ') %>
+                                                    </div>
+                                                    <div class="text-gray-500">
+                                                        Covering for <%= assignment.facultyName %>
+                                                    </div>
+                                                </div>
+                                            <% }); %>
+                                            <% if (activeAssignments.length > 2) { %>
+                                                <div class="text-xs text-gray-500 text-center">
+                                                    +<%= activeAssignments.length - 2 %> more assignments
+                                                </div>
+                                            <% } %>
+                                        </div>
+                                    </div>
+                                <% } %>
+
+                                <div class="mt-4 flex space-x-2">
+                                    <button onclick="editSubstitute('<%= substitute.id %>')"
+                                            class="flex-1 bg-blue-600 text-white text-sm font-medium py-2 px-3 rounded-md hover:bg-blue-700 transition-colors">
+                                        Edit Settings
+                                    </button>
+                                    <button onclick="viewSchedule('<%= substitute.id %>')"
+                                            class="flex-1 bg-gray-600 text-white text-sm font-medium py-2 px-3 rounded-md hover:bg-gray-700 transition-colors">
+                                        View Schedule
+                                    </button>
+                                </div>
+                            </div>
+                        <% }); %>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+
+        <!-- All Faculty Members (for converting to substitutes) -->
+        <div class="bg-white rounded-xl shadow-lg">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-800">All Faculty Members</h2>
+                <p class="text-gray-600 text-sm mt-1">Configure substitute teacher settings for faculty members</p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Faculty</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Primary Subjects</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Substitute Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Substitute Subjects</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Priority</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Max Hours</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <% faculty.forEach(member => { %>
+                            <tr class="hover:bg-gray-50" x-data="facultyRow('<%= member.id %>')">
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="flex items-center">
+                                        <div>
+                                            <div class="text-sm font-medium text-gray-900"><%= member.name %></div>
+                                            <div class="text-sm text-gray-500"><%= member.email %></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex flex-wrap gap-1">
+                                        <% member.subjects.forEach(subject => { %>
+                                            <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">
+                                                <%= subject %>
+                                            </span>
+                                        <% }); %>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <% if (member.isSubstitute) { %>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            <svg class="-ml-0.5 mr-1.5 h-2 w-2 text-green-400" fill="currentColor" viewBox="0 0 8 8">
+                                                <circle cx="4" cy="4" r="3" />
+                                            </svg>
+                                            Available
+                                        </span>
+                                    <% } else { %>
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                            <svg class="-ml-0.5 mr-1.5 h-2 w-2 text-gray-400" fill="currentColor" viewBox="0 0 8 8">
+                                                <circle cx="4" cy="4" r="3" />
+                                            </svg>
+                                            Not Available
+                                        </span>
+                                    <% } %>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <% if (member.substituteSubjects && member.substituteSubjects.length > 0) { %>
+                                        <div class="flex flex-wrap gap-1">
+                                            <% member.substituteSubjects.forEach(subject => { %>
+                                                <span class="inline-block bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">
+                                                    <%= subject %>
+                                                </span>
+                                            <% }); %>
+                                        </div>
+                                    <% } else { %>
+                                        <span class="text-sm text-gray-400">None specified</span>
+                                    <% } %>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-gray-900">
+                                        <%= member.substitutePriority || 0 %>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm text-gray-900">
+                                        <%= member.maxSubstituteHours || 0 %>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                    <button @click="configureSubstitute('<%= member.id %>')"
+                                            class="text-indigo-600 hover:text-indigo-900">
+                                        Configure
+                                    </button>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Configure Substitute Modal -->
+<div x-data="substituteModal()" x-show="showModal" x-cloak
+     class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50"
+     @click.self="closeModal()">
+    <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-3/4 lg:w-1/2 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Configure Substitute Teacher Settings</h3>
+
+            <form @submit.prevent="saveSettings()">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Faculty Member
+                        </label>
+                        <input type="text" x-model="currentFaculty.name" disabled
+                               class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50">
+                    </div>
+
+                    <div>
+                        <label class="flex items-center space-x-2">
+                            <input type="checkbox" x-model="formData.isSubstitute"
+                                   class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm font-medium text-gray-700">Available as Substitute</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div x-show="formData.isSubstitute" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Substitute Subjects (comma-separated)
+                        </label>
+                        <textarea x-model="formData.substituteSubjects"
+                                  rows="3"
+                                  class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                  placeholder="e.g., Mathematics, Physics, Chemistry"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Priority Level (1-3)
+                            </label>
+                            <select x-model="formData.substitutePriority"
+                                    class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="1">1 - High Priority</option>
+                                <option value="2">2 - Medium Priority</option>
+                                <option value="3">3 - Low Priority</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                Maximum Substitute Hours per Day
+                            </label>
+                            <input type="number" x-model="formData.maxSubstituteHours" min="0" max="8"
+                                   class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end space-x-3 mt-6 pt-4 border-t">
+                    <button type="button" @click="closeModal()"
+                            class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">
+                        Cancel
+                    </button>
+                    <button type="submit" :disabled="saving"
+                            class="px-4 py-2 bg-blue-600 text-white rounded-md text-sm font-medium hover:bg-blue-700 disabled:opacity-50">
+                        <span x-show="!saving">Save Settings</span>
+                        <span x-show="saving">Saving...</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function facultyRow(facultyId) {
+    return {
+        configureSubstitute(id) {
+            window.openSubstituteModal(id);
+        }
+    }
+}
+
+function substituteModal() {
+    return {
+        showModal: false,
+        saving: false,
+        currentFaculty: {},
+        formData: {
+            isSubstitute: false,
+            substituteSubjects: '',
+            substitutePriority: 1,
+            maxSubstituteHours: 0
+        },
+
+        openModal(facultyId) {
+            const faculty = <%- JSON.stringify(faculty) %>;
+            this.currentFaculty = faculty.find(f => f.id === facultyId) || {};
+
+            this.formData = {
+                isSubstitute: this.currentFaculty.isSubstitute || false,
+                substituteSubjects: (this.currentFaculty.substituteSubjects || []).join(', '),
+                substitutePriority: this.currentFaculty.substitutePriority || 1,
+                maxSubstituteHours: this.currentFaculty.maxSubstituteHours || 0
+            };
+
+            this.showModal = true;
+        },
+
+        closeModal() {
+            this.showModal = false;
+            this.currentFaculty = {};
+        },
+
+        async saveSettings() {
+            this.saving = true;
+
+            try {
+                const response = await fetch('/update-substitute-status', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        facultyId: this.currentFaculty.id,
+                        ...this.formData
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    this.closeModal();
+                    window.location.reload();
+                } else {
+                    alert(result.error || 'Failed to update substitute settings');
+                }
+            } catch (error) {
+                alert('Network error occurred');
+            } finally {
+                this.saving = false;
+            }
+        }
+    }
+}
+
+// Global functions
+window.openSubstituteModal = function(facultyId) {
+    Alpine.store('substituteModal').openModal(facultyId);
+};
+
+function editSubstitute(substituteId) {
+    window.openSubstituteModal(substituteId);
+}
+
+function viewSchedule(substituteId) {
+    // Navigate to schedule view for this substitute
+    console.log('View schedule for substitute:', substituteId);
+}
+</script>
+
+<style>
+[x-cloak] {
+    display: none !important;
+}
+</style>
+
+<% include('layout') %>
