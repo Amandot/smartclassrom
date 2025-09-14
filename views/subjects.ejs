@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Subjects - Smart Classroom Scheduler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100" x-data="subjectManager()">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-lg border-b border-gray-200 sticky top-0 z-40" x-data="{ mobileMenuOpen: false }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-calendar-alt text-white text-lg"></i>
+                    </div>
+                    <div class="hidden md:block">
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                            Smart Classroom Scheduler
+                        </h1>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="/dashboard" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="/classrooms" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                        <i class="fas fa-door-open"></i>
+                        <span>Classrooms</span>
+                    </a>
+                    <a href="/faculty" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Faculty</span>
+                    </a>
+                    <a href="/subjects" class="px-4 py-2 rounded-lg text-blue-600 bg-blue-50 font-medium flex items-center space-x-2">
+                        <i class="fas fa-book"></i>
+                        <span>Subjects</span>
+                    </a>
+                    <a href="/batches" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                        <i class="fas fa-users"></i>
+                        <span>Batches</span>
+                    </a>
+                    <a href="/generate-timetable" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                        <i class="fas fa-magic"></i>
+                        <span>Generate</span>
+                    </a>
+                    <a href="/view-timetables" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                        <i class="fas fa-table"></i>
+                        <span>Timetables</span>
+                    </a>
+                </div>
+                
+                <!-- User Menu -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-3">
+                        <div class="text-sm text-gray-600">
+                            Welcome, <span class="font-semibold text-gray-900">admin</span>
+                        </div>
+                        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white text-sm"></i>
+                        </div>
+                    </div>
+                    <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center space-x-2">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="hidden md:inline">Logout</span>
+                    </a>
+                    
+                    <!-- Mobile menu button -->
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+                        <i class="fas fa-bars" x-show="!mobileMenuOpen"></i>
+                        <i class="fas fa-times" x-show="mobileMenuOpen"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div x-show="mobileMenuOpen" x-transition class="md:hidden py-4 border-t border-gray-200">
+                <div class="space-y-2">
+                    <a href="/dashboard" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-tachometer-alt mr-3"></i>Dashboard
+                    </a>
+                    <a href="/classrooms" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-door-open mr-3"></i>Classrooms
+                    </a>
+                    <a href="/faculty" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-chalkboard-teacher mr-3"></i>Faculty
+                    </a>
+                    <a href="/subjects" class="block px-4 py-2 rounded-lg text-blue-600 bg-blue-50 font-medium">
+                        <i class="fas fa-book mr-3"></i>Subjects
+                    </a>
+                    <a href="/batches" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-users mr-3"></i>Batches
+                    </a>
+                    <a href="/generate-timetable" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-magic mr-3"></i>Generate
+                    </a>
+                    <a href="/view-timetables" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-table mr-3"></i>Timetables
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="min-h-screen">
+        <!-- Header Section -->
+        <div class="bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-600 text-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center" data-aos="fade-up">
+                    <div class="w-20 h-20 bg-white/20 rounded-3xl flex items-center justify-center mx-auto mb-6 backdrop-blur-sm">
+                        <i class="fas fa-book text-4xl"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Manage Subjects</h1>
+                    <p class="text-xl text-blue-100 max-w-2xl mx-auto">
+                        Create and manage academic subjects with their requirements, hours, and equipment needs.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Add Subject Form -->
+            <div class="bg-white rounded-2xl shadow-lg p-8 mb-8" data-aos="fade-up">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 rounded-xl flex items-center justify-center mr-4">
+                        <i class="fas fa-plus text-white text-xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900">Add New Subject</h2>
+                </div>
+                
+                <form method="POST" action="/subjects" @submit="handleSubmit">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Subject Name -->
+                        <div>
+                            <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Subject Name
+                            </label>
+                            <input type="text" id="name" name="name" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                                   placeholder="e.g., Mathematics">
+                        </div>
+                        
+                        <!-- Subject Code -->
+                        <div>
+                            <label for="code" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Subject Code
+                            </label>
+                            <input type="text" id="code" name="code" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                                   placeholder="e.g., MATH101">
+                        </div>
+                        
+                        <!-- Hours Per Week -->
+                        <div>
+                            <label for="hoursPerWeek" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Hours/Week
+                            </label>
+                            <select id="hoursPerWeek" name="hoursPerWeek" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
+                                <option value="">Select hours</option>
+                                <option value="1">1 Hour</option>
+                                <option value="2">2 Hours</option>
+                                <option value="3">3 Hours</option>
+                                <option value="4">4 Hours</option>
+                                <option value="5">5 Hours</option>
+                                <option value="6">6 Hours</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Type -->
+                        <div>
+                            <label for="type" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Type
+                            </label>
+                            <select id="type" name="type" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
+                                <option value="">Select type</option>
+                                <option value="theory">Theory</option>
+                                <option value="practical">Practical</option>
+                                <option value="lab">Laboratory</option>
+                                <option value="tutorial">Tutorial</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Required Equipment -->
+                        <div class="md:col-span-2">
+                            <label for="requiredEquipment" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Required Equipment (comma-separated)
+                            </label>
+                            <input type="text" id="requiredEquipment" name="requiredEquipment" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                                   placeholder="e.g., whiteboard, projector, computer">
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <button type="submit" :disabled="loading"
+                                class="bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-3 rounded-xl font-semibold hover:from-purple-700 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+                            <span x-show="!loading">
+                                <i class="fas fa-plus mr-2"></i>Add Subject
+                            </span>
+                            <span x-show="loading" class="flex items-center justify-center">
+                                <i class="fas fa-spinner fa-spin mr-2"></i>Adding...
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Subjects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="200">
+                <% subjects.forEach((subject, index) => { %>
+                    <div class="bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1" 
+                         data-aos="fade-up" data-aos-delay="<%= (index + 1) * 100 %>">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 rounded-xl flex items-center justify-center mr-3">
+                                    <i class="fas fa-book text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-900"><%= subject.name %></h3>
+                                    <p class="text-sm text-gray-600"><%= subject.code %></p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-purple-600"><%= subject.hoursPerWeek %></div>
+                                <div class="text-xs text-gray-500">Hours/Week</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-semibold text-gray-700">Type</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs rounded-full capitalize">
+                                    <%= subject.type %>
+                                </span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-purple-500 to-blue-500 h-2 rounded-full" 
+                                     style="width: <%= (subject.hoursPerWeek / 6) * 100 %>%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h4 class="text-sm font-semibold text-gray-700 mb-2">Required Equipment</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <% if (Array.isArray(subject.requiredEquipment)) { %>
+                                    <% subject.requiredEquipment.forEach(equipment => { %>
+                                        <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">
+                                            <%= equipment %>
+                                        </span>
+                                    <% }); %>
+                                <% } else { %>
+                                    <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">
+                                        <%= subject.requiredEquipment %>
+                                    </span>
+                                <% } %>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-clock mr-1"></i>
+                                <span><%= subject.hoursPerWeek %>h/week</span>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="p-2 text-gray-400 hover:text-blue-600 transition-colors">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="p-2 text-gray-400 hover:text-red-600 transition-colors">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+
+            <!-- Empty State -->
+            <% if (subjects.length === 0) { %>
+                <div class="text-center py-16" data-aos="fade-up">
+                    <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-book text-gray-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">No Subjects Yet</h3>
+                    <p class="text-gray-600 mb-6">Start by adding your first subject to get started.</p>
+                    <button @click="scrollToForm" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-semibold transition-colors">
+                        <i class="fas fa-plus mr-2"></i>Add First Subject
+                    </button>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+    <script>
+        function subjectManager() {
+            return {
+                loading: false,
+                
+                handleSubmit(e) {
+                    this.loading = true;
+                    // Form will submit normally
+                },
+                
+                scrollToForm() {
+                    document.querySelector('form').scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        }
+        
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "1757841329020",
+    "name": "Dr. Smith",
+    "email": "smith@university.edu",
+    "subjects": [
+      "Mathematics",
+      "Statistics"
+    ],
+    "maxHoursPerDay": 4,
+    "availableDays": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ]
+  },
+  {
+    "id": "1757841355797",
+    "name": "Prof. Johnson",
+    "email": "johnson@university.edu",
+    "subjects": [
+      "Physics",
+      "Mechanics"
+    ],
+    "maxHoursPerDay": 3,
+    "availableDays": [
+      "Monday",
+      "Wednesday",
+      "Friday"
+    ]
+  },
+  {
+    "id": "1757842160275",
+    "name": "Dr. Brown",
+    "email": "brown@university.edu",
+    "subjects": [
+      "Computer Science",
+      "Programming"
+    ],
+    "maxHoursPerDay": 4,
+    "availableDays": [
+      "Tuesday",
+      "Thursday",
+      "Friday"
+    ]
+  },
+  {
+    "id": "1757842160276",
+    "name": "Prof. Davis",
+    "email": "davis@university.edu",
+    "subjects": [
+      "Chemistry",
+      "Organic Chemistry"
+    ],
+    "maxHoursPerDay": 3,
+    "availableDays": [
+      "Monday",
+      "Tuesday",
+      "Thursday"
+    ]
+  }
+]

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Timetable - Smart Classroom Scheduler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        .timetable {
+            border-collapse: separate;
+            border-spacing: 2px;
+        }
+        
+        .timetable th,
+        .timetable td {
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .timetable th {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .class-info {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-radius: 8px;
+            padding: 8px;
+            border: 1px solid #0ea5e9;
+        }
+        
+        .empty-slot {
+            background: #f9fafb;
+            color: #9ca3af;
+        }
+        
+        .time-slot {
+            background: #f3f4f6;
+            font-weight: 600;
+            color: #374151;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100" x-data="timetableGenerator()">
+    <div class="min-h-screen">
+        <!-- Header -->
+        <div class="bg-white/80 backdrop-blur-md shadow-lg border-b border-gray-200 sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-calendar-alt text-white text-lg"></i>
+                        </div>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                            Generate Timetable
+                        </h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <a href="/dashboard" class="text-gray-600 hover:text-blue-600 transition-colors">
+                            <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <% if (batches.length === 0) { %>
+                <!-- No Batches State -->
+                <div class="text-center py-16" data-aos="fade-up">
+                    <div class="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-exclamation-triangle text-red-500 text-3xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">No Batches Available</h2>
+                    <p class="text-gray-600 mb-8 max-w-md mx-auto">
+                        You need to add at least one batch before generating timetables. Create a batch to get started.
+                    </p>
+                    <a href="/batches" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold transition-colors inline-flex items-center">
+                        <i class="fas fa-plus mr-2"></i>Add Batch
+                    </a>
+                </div>
+            <% } else { %>
+                <!-- Generation Form -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Configuration Panel -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-2xl shadow-lg p-8" data-aos="fade-up">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-cogs text-white text-xl"></i>
+                                </div>
+                                <h2 class="text-2xl font-bold text-gray-900">Timetable Configuration</h2>
+                            </div>
+                            
+                            <form id="timetableForm" @submit.prevent="generateTimetable">
+                                <div class="space-y-6">
+                                    <!-- Batch Selection -->
+                                    <div>
+                                        <label for="selectedBatch" class="block text-sm font-semibold text-gray-700 mb-2">
+                                            Select Batch
+                                        </label>
+                                        <select id="selectedBatch" name="selectedBatch" x-model="form.selectedBatch" required
+                                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
+                                            <option value="">Choose a batch to generate timetable for</option>
+                                            <% batches.forEach(batch => { %>
+                                                <option value="<%= batch.id %>">
+                                                    <%= batch.name %> - <%= batch.year %> (Sem <%= batch.semester %>)
+                                                </option>
+                                            <% }); %>
+                                        </select>
+                                    </div>
+                                    
+                                    <!-- Max Classes Per Day -->
+                                    <div>
+                                        <label for="maxClassesPerDay" class="block text-sm font-semibold text-gray-700 mb-2">
+                                            Maximum Classes Per Day
+                                        </label>
+                                        <select id="maxClassesPerDay" name="maxClassesPerDay" x-model="form.maxClassesPerDay" required
+                                                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200">
+                                            <option value="">Select maximum classes per day</option>
+                                            <option value="3">3 Classes</option>
+                                            <option value="4">4 Classes</option>
+                                            <option value="5">5 Classes</option>
+                                            <option value="6">6 Classes</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <!-- Generate Button -->
+                                    <button type="submit" :disabled="loading"
+                                            class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+                                        <span x-show="!loading">
+                                            <i class="fas fa-magic mr-2"></i>Generate Optimized Timetable
+                                        </span>
+                                        <span x-show="loading" class="flex items-center justify-center">
+                                            <i class="fas fa-spinner fa-spin mr-2"></i>Generating...
+                                        </span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- System Status -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-2xl shadow-lg p-6" data-aos="fade-up" data-aos-delay="200">
+                            <h3 class="text-lg font-bold text-gray-900 mb-6">System Status</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center p-3 bg-blue-50 rounded-xl">
+                                    <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-door-open text-white"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900"><%= classrooms.length %></p>
+                                        <p class="text-xs text-gray-600">Classrooms</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center p-3 bg-green-50 rounded-xl">
+                                    <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-chalkboard-teacher text-white"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900"><%= faculty.length %></p>
+                                        <p class="text-xs text-gray-600">Faculty Members</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center p-3 bg-purple-50 rounded-xl">
+                                    <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-book text-white"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900"><%= subjects.length %></p>
+                                        <p class="text-xs text-gray-600">Subjects</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center p-3 bg-orange-50 rounded-xl">
+                                    <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-users text-white"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900"><%= batches.length %></p>
+                                        <p class="text-xs text-gray-600">Batches</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Generated Timetable Result -->
+                <div id="resultSection" x-show="showResult" x-transition class="mt-8" data-aos="fade-up">
+                    <div class="bg-white rounded-2xl shadow-lg p-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-blue-500 rounded-xl flex items-center justify-center mr-4">
+                                    <i class="fas fa-table text-white text-xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-900">Generated Timetable</h3>
+                            </div>
+                            <div class="flex space-x-3">
+                                <a href="/view-timetables" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                    <i class="fas fa-eye mr-2"></i>View All
+                                </a>
+                                <button @click="printTimetable" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                    <i class="fas fa-print mr-2"></i>Print
+                                </button>
+                            </div>
+                        </div>
+                        <div id="timetableResult" class="overflow-x-auto"></div>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </div>
+    
+    <script>
+        function timetableGenerator() {
+            return {
+                form: {
+                    selectedBatch: '',
+                    maxClassesPerDay: ''
+                },
+                loading: false,
+                showResult: false,
+                
+                async generateTimetable() {
+                    if (!this.form.selectedBatch || !this.form.maxClassesPerDay) {
+                        this.showToast('Please fill in all required fields', 'error');
+                        return;
+                    }
+                    
+                    this.loading = true;
+                    
+                    try {
+                        const formData = new FormData();
+                        formData.append('selectedBatch', this.form.selectedBatch);
+                        formData.append('maxClassesPerDay', this.form.maxClassesPerDay);
+                        
+                        const response = await fetch('/generate-timetable', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/x-www-form-urlencoded',
+                            },
+                            body: new URLSearchParams(formData)
+                        });
+                        
+                        const data = await response.json();
+                        
+                        if (data.success) {
+                            this.displayTimetable(data.timetable);
+                            this.showResult = true;
+                            this.showToast('Timetable generated successfully!', 'success');
+                            
+                            // Scroll to result
+                            setTimeout(() => {
+                                document.getElementById('resultSection').scrollIntoView({ 
+                                    behavior: 'smooth',
+                                    block: 'start'
+                                });
+                            }, 300);
+                        } else {
+                            this.showToast('Error: ' + (data.error || 'Unknown error'), 'error');
+                        }
+                    } catch (error) {
+                        this.showToast('Error generating timetable: ' + error.message, 'error');
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                
+                displayTimetable(timetableData) {
+                    const { schedule, batchName } = timetableData;
+                    
+                    let html = `
+                        <div class="mb-6 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl border border-blue-200">
+                            <h4 class="text-lg font-bold text-gray-900 mb-2">Timetable for: ${batchName}</h4>
+                            <p class="text-sm text-gray-600">Generated on: ${new Date(timetableData.generatedAt).toLocaleString()}</p>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="timetable w-full">
+                                <thead>
+                                    <tr>
+                                        <th class="px-4 py-3">Time</th>
+                                        <th class="px-4 py-3">Monday</th>
+                                        <th class="px-4 py-3">Tuesday</th>
+                                        <th class="px-4 py-3">Wednesday</th>
+                                        <th class="px-4 py-3">Thursday</th>
+                                        <th class="px-4 py-3">Friday</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                    `;
+                    
+                    const timeSlots = ['09:00-10:00', '10:00-11:00', '11:30-12:30', '12:30-13:30', '14:30-15:30', '15:30-16:30'];
+                    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+                    
+                    timeSlots.forEach(slot => {
+                        html += `<tr><td class="time-slot px-4 py-3 font-semibold">${slot}</td>`;
+                        
+                        days.forEach(day => {
+                            const classInfo = schedule[day] && schedule[day][slot];
+                            if (classInfo) {
+                                html += `
+                                    <td class="class-info px-4 py-3">
+                                        <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-3 border border-blue-200">
+                                            <div class="font-semibold text-gray-900 text-sm mb-1">${classInfo.subject}</div>
+                                            <div class="text-xs text-gray-600 mb-1">
+                                                <i class="fas fa-user mr-1"></i>${classInfo.faculty}
+                                            </div>
+                                            <div class="text-xs text-gray-600">
+                                                <i class="fas fa-door-open mr-1"></i>${classInfo.classroom}
+                                            </div>
+                                        </div>
+                                    </td>
+                                `;
+                            } else {
+                                html += `<td class="empty-slot px-4 py-3 text-gray-400 text-sm">Free</td>`;
+                            }
+                        });
+                        
+                        html += '</tr>';
+                    });
+                    
+                    html += '</tbody></table></div>';
+                    
+                    document.getElementById('timetableResult').innerHTML = html;
+                },
+                
+                printTimetable() {
+                    const printContent = document.getElementById('timetableResult').innerHTML;
+                    const printWindow = window.open('', '_blank');
+                    printWindow.document.write(`
+                        <html>
+                            <head>
+                                <title>Timetable - ${document.querySelector('h4').textContent}</title>
+                                <style>
+                                    body { font-family: Arial, sans-serif; margin: 20px; }
+                                    .timetable { border-collapse: collapse; width: 100%; }
+                                    .timetable th, .timetable td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+                                    .timetable th { background-color: #3b82f6; color: white; }
+                                    .class-info { background-color: #f0f9ff; }
+                                    .time-slot { background-color: #f3f4f6; font-weight: bold; }
+                                </style>
+                            </head>
+                            <body>
+                                <h1>Timetable - ${document.querySelector('h4').textContent}</h1>
+                                ${printContent}
+                            </body>
+                        </html>
+                    `);
+                    printWindow.document.close();
+                    printWindow.print();
+                },
+                
+                showToast(message, type = 'success') {
+                    // This would integrate with the toast system from layout.ejs
+                    if (typeof showToast === 'function') {
+                        showToast(message, type);
+                    } else {
+                        alert(message);
+                    }
+                }
+            }
+        }
+        
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>

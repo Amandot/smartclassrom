@@ -1,0 +1,53 @@
+[
+  {
+    "id": "1757841391590",
+    "name": "Mathematics",
+    "code": "MATH101",
+    "hoursPerWeek": 4,
+    "type": "theory",
+    "requiredEquipment": [
+      "whiteboard"
+    ]
+  },
+  {
+    "id": "1757841431773",
+    "name": "Physics",
+    "code": "PHY101",
+    "hoursPerWeek": 3,
+    "type": "practical",
+    "requiredEquipment": [
+      "lab equipment"
+    ]
+  },
+  {
+    "id": "1757841431774",
+    "name": "Computer Science",
+    "code": "CS101",
+    "hoursPerWeek": 3,
+    "type": "lab",
+    "requiredEquipment": [
+      "computers"
+    ]
+  },
+  {
+    "id": "1757841431775",
+    "name": "Statistics",
+    "code": "STAT101",
+    "hoursPerWeek": 2,
+    "type": "theory",
+    "requiredEquipment": [
+      "whiteboard",
+      "projector"
+    ]
+  },
+  {
+    "id": "1757841431776",
+    "name": "Chemistry",
+    "code": "CHEM101",
+    "hoursPerWeek": 3,
+    "type": "practical",
+    "requiredEquipment": [
+      "lab equipment"
+    ]
+  }
+]

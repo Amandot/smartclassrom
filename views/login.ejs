@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Smart Classroom Scheduler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body class="h-full bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50" x-data="loginForm()">
+    <div class="min-h-full flex">
+        <!-- Left Side - Branding -->
+        <div class="hidden lg:flex lg:w-1/2 gradient-bg relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/20"></div>
+            <div class="relative z-10 flex flex-col justify-center items-center text-white p-12">
+                <div class="text-center" data-aos="fade-up">
+                    <div class="w-24 h-24 bg-white/20 rounded-3xl flex items-center justify-center mb-8 mx-auto backdrop-blur-sm">
+                        <i class="fas fa-calendar-alt text-4xl"></i>
+                    </div>
+                    <h1 class="text-5xl font-bold mb-4">Smart Classroom</h1>
+                    <h2 class="text-3xl font-light mb-8">Scheduler</h2>
+                    <p class="text-xl text-blue-100 max-w-md leading-relaxed">
+                        Intelligent timetable generation system that optimizes classroom scheduling and resource allocation for educational institutions.
+                    </p>
+                </div>
+                
+                <!-- Floating Elements -->
+                <div class="absolute top-20 left-20 w-16 h-16 bg-white/10 rounded-full floating"></div>
+                <div class="absolute top-40 right-32 w-12 h-12 bg-yellow-300/20 rounded-full floating" style="animation-delay: 2s;"></div>
+                <div class="absolute bottom-32 left-16 w-20 h-20 bg-pink-300/20 rounded-full floating" style="animation-delay: 4s;"></div>
+                <div class="absolute bottom-20 right-20 w-14 h-14 bg-green-300/20 rounded-full floating" style="animation-delay: 1s;"></div>
+            </div>
+        </div>
+        
+        <!-- Right Side - Login Form -->
+        <div class="flex-1 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-20 xl:px-24">
+            <div class="mx-auto w-full max-w-md" data-aos="fade-up" data-aos-delay="200">
+                <!-- Mobile Logo -->
+                <div class="lg:hidden text-center mb-8">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-calendar-alt text-white text-2xl"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold text-gray-900">Smart Classroom Scheduler</h1>
+                </div>
+                
+                <!-- Login Form -->
+                <div class="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h2>
+                        <p class="text-gray-600">Sign in to your account to continue</p>
+                    </div>
+                    
+                    <% if (error) { %>
+                        <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-center" data-aos="fade-in">
+                            <i class="fas fa-exclamation-circle text-red-500 mr-3"></i>
+                            <span class="text-red-700"><%= error %></span>
+                        </div>
+                    <% } %>
+                    
+                    <form method="POST" action="/login" @submit="handleSubmit">
+                        <div class="space-y-6">
+                            <!-- Username Field -->
+                            <div>
+                                <label for="username" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Username
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-user text-gray-400"></i>
+                                    </div>
+                                    <input 
+                                        type="text" 
+                                        id="username" 
+                                        name="username" 
+                                        required
+                                        class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                                        placeholder="Enter your username"
+                                        x-model="form.username"
+                                    >
+                                </div>
+                            </div>
+                            
+                            <!-- Password Field -->
+                            <div>
+                                <label for="password" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Password
+                                </label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                        <i class="fas fa-lock text-gray-400"></i>
+                                    </div>
+                                    <input 
+                                        :type="showPassword ? 'text' : 'password'" 
+                                        id="password" 
+                                        name="password" 
+                                        required
+                                        class="w-full pl-10 pr-12 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                                        placeholder="Enter your password"
+                                        x-model="form.password"
+                                    >
+                                    <button 
+                                        type="button" 
+                                        @click="showPassword = !showPassword"
+                                        class="absolute inset-y-0 right-0 pr-3 flex items-center"
+                                    >
+                                        <i :class="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'" class="text-gray-400 hover:text-gray-600"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Remember Me -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <input 
+                                        id="remember" 
+                                        name="remember" 
+                                        type="checkbox" 
+                                        class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                                    >
+                                    <label for="remember" class="ml-2 block text-sm text-gray-700">
+                                        Remember me
+                                    </label>
+                                </div>
+                                <a href="#" class="text-sm text-blue-600 hover:text-blue-500 font-medium">
+                                    Forgot password?
+                                </a>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <button 
+                                type="submit" 
+                                :disabled="loading"
+                                class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-4 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                            >
+                                <span x-show="!loading">
+                                    <i class="fas fa-sign-in-alt mr-2"></i>Sign In
+                                </span>
+                                <span x-show="loading" class="flex items-center justify-center">
+                                    <i class="fas fa-spinner fa-spin mr-2"></i>Signing In...
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <!-- Demo Credentials -->
+                    <div class="mt-8 p-4 bg-blue-50 rounded-xl border border-blue-200">
+                        <h4 class="text-sm font-semibold text-blue-900 mb-2">Demo Credentials</h4>
+                        <div class="text-sm text-blue-700">
+                            <p><strong>Username:</strong> admin</p>
+                            <p><strong>Password:</strong> admin123</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer -->
+                <div class="text-center mt-8">
+                    <p class="text-sm text-gray-600">
+                        © 2024 Smart Classroom Scheduler. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function loginForm() {
+            return {
+                form: {
+                    username: '',
+                    password: ''
+                },
+                showPassword: false,
+                loading: false,
+                
+                handleSubmit(e) {
+                    this.loading = true;
+                    // Form will submit normally, but we show loading state
+                }
+            }
+        }
+        
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>

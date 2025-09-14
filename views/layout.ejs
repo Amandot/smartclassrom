@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || 'Smart Classroom Scheduler' %></title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Alpine.js for interactivity -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Barba.js for page transitions -->
+    <script src="https://unpkg.com/@barba/core"></script>
+    
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        secondary: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.3s ease-out',
+                        'bounce-in': 'bounceIn 0.6s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        bounceIn: {
+                            '0%': { transform: 'scale(0.3)', opacity: '0' },
+                            '50%': { transform: 'scale(1.05)' },
+                            '70%': { transform: 'scale(0.9)' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom Styles -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        .barba-transition {
+            opacity: 0;
+        }
+        
+        .barba-transition-active {
+            transition: opacity 0.3s ease;
+        }
+        
+        .barba-transition-complete {
+            opacity: 1;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .timetable-cell {
+            transition: all 0.2s ease;
+        }
+        
+        .timetable-cell:hover {
+            transform: scale(1.02);
+            z-index: 10;
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .nav-link:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="h-full bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100" data-barba="wrapper">
+    <div data-barba="container" data-barba-namespace="<%= (title || 'home').toLowerCase().replace(/\s+/g, '-') %>">
+        <% if (typeof username !== 'undefined' && username) { %>
+            <!-- Modern Navigation -->
+            <nav class="bg-white/80 backdrop-blur-md shadow-lg border-b border-gray-200 sticky top-0 z-40" x-data="{ mobileMenuOpen: false }">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-center h-16">
+                        <!-- Logo -->
+                        <div class="flex items-center space-x-3">
+                            <div class="flex-shrink-0">
+                                <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
+                                    <i class="fas fa-calendar-alt text-white text-lg"></i>
+                                </div>
+                            </div>
+                            <div class="hidden md:block">
+                                <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                                    Smart Classroom Scheduler
+                                </h1>
+                            </div>
+                        </div>
+                        
+                        <!-- Desktop Navigation -->
+                        <div class="hidden md:flex items-center space-x-1">
+                            <a href="/dashboard" class="nav-link px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>Dashboard</span>
+                            </a>
+                            <a href="/classrooms" class="nav-link px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                                <i class="fas fa-door-open"></i>
+                                <span>Classrooms</span>
+                            </a>
+                            <a href="/faculty" class="nav-link px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                                <span>Faculty</span>
+                            </a>
+                            <a href="/subjects" class="nav-link px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                                <i class="fas fa-book"></i>
+                                <span>Subjects</span>
+                            </a>
+                            <a href="/batches" class="nav-link px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                                <i class="fas fa-users"></i>
+                                <span>Batches</span>
+                            </a>
+                            <a href="/generate-timetable" class="nav-link px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                                <i class="fas fa-magic"></i>
+                                <span>Generate</span>
+                            </a>
+                            <a href="/view-timetables" class="nav-link px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                                <i class="fas fa-table"></i>
+                                <span>Timetables</span>
+                            </a>
+                        </div>
+                        
+                        <!-- User Menu -->
+                        <div class="flex items-center space-x-4">
+                            <div class="hidden md:flex items-center space-x-3">
+                                <div class="text-sm text-gray-600">
+                                    Welcome, <span class="font-semibold text-gray-900"><%= username %></span>
+                                </div>
+                                <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-white text-sm"></i>
+                                </div>
+                            </div>
+                            <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center space-x-2">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span class="hidden md:inline">Logout</span>
+                            </a>
+                            
+                            <!-- Mobile menu button -->
+                            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+                                <i class="fas fa-bars" x-show="!mobileMenuOpen"></i>
+                                <i class="fas fa-times" x-show="mobileMenuOpen"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Mobile Navigation -->
+                    <div x-show="mobileMenuOpen" x-transition class="md:hidden py-4 border-t border-gray-200">
+                        <div class="space-y-2">
+                            <a href="/dashboard" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                                <i class="fas fa-tachometer-alt mr-3"></i>Dashboard
+                            </a>
+                            <a href="/classrooms" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                                <i class="fas fa-door-open mr-3"></i>Classrooms
+                            </a>
+                            <a href="/faculty" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                                <i class="fas fa-chalkboard-teacher mr-3"></i>Faculty
+                            </a>
+                            <a href="/subjects" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                                <i class="fas fa-book mr-3"></i>Subjects
+                            </a>
+                            <a href="/batches" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                                <i class="fas fa-users mr-3"></i>Batches
+                            </a>
+                            <a href="/generate-timetable" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                                <i class="fas fa-magic mr-3"></i>Generate
+                            </a>
+                            <a href="/view-timetables" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                                <i class="fas fa-table mr-3"></i>Timetables
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        <% } %>
+        
+        <!-- Main Content -->
+        <main class="min-h-screen">
+            <%- body %>
+        </main>
+    </div>
+    
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="fixed inset-0 bg-white/90 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="text-center">
+            <div class="animate-spin rounded-full h-16 w-16 border-4 border-blue-200 border-t-blue-600 mx-auto mb-4"></div>
+            <p class="text-gray-600 font-medium">Loading...</p>
+        </div>
+    </div>
+    
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed top-4 right-4 z-50 transform translate-x-full transition-all duration-300" x-data="{ show: false }" x-show="show" x-transition>
+        <div class="bg-white rounded-xl shadow-2xl p-4 border-l-4 border-green-500 max-w-sm">
+            <div class="flex items-center">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm font-medium text-gray-900" id="toast-message">Success!</p>
+                </div>
+                <div class="ml-4 flex-shrink-0">
+                    <button @click="show = false" class="text-gray-400 hover:text-gray-600 transition-colors">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+        
+        // Initialize Barba.js with GSAP
+        barba.init({
+            transitions: [{
+                name: 'fade',
+                leave(data) {
+                    return gsap.to(data.current.container, {
+                        opacity: 0,
+                        y: -20,
+                        duration: 0.3
+                    });
+                },
+                enter(data) {
+                    return gsap.from(data.next.container, {
+                        opacity: 0,
+                        y: 20,
+                        duration: 0.3
+                    });
+                }
+            }]
+        });
+        
+        // Toast notification functions
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const messageEl = document.getElementById('toast-message');
+            const iconEl = toast.querySelector('i');
+            
+            messageEl.textContent = message;
+            
+            if (type === 'success') {
+                iconEl.className = 'fas fa-check-circle text-green-500 text-xl';
+                toast.querySelector('.border-l-4').className = 'border-l-4 border-green-500';
+            } else if (type === 'error') {
+                iconEl.className = 'fas fa-exclamation-circle text-red-500 text-xl';
+                toast.querySelector('.border-l-4').className = 'border-l-4 border-red-500';
+            } else if (type === 'warning') {
+                iconEl.className = 'fas fa-exclamation-triangle text-yellow-500 text-xl';
+                toast.querySelector('.border-l-4').className = 'border-l-4 border-yellow-500';
+            }
+            
+            // Show toast using Alpine.js
+            Alpine.store('toast', { show: true });
+            setTimeout(() => {
+                Alpine.store('toast', { show: false });
+            }, 3000);
+        }
+        
+        function hideToast() {
+            Alpine.store('toast', { show: false });
+        }
+        
+        // Loading spinner functions
+        function showLoading() {
+            document.getElementById('loading-spinner').classList.remove('hidden');
+        }
+        
+        function hideLoading() {
+            document.getElementById('loading-spinner').classList.add('hidden');
+        }
+        
+        // Global error handler
+        window.addEventListener('error', function(e) {
+            console.error('Global error:', e.error);
+            showToast('An error occurred. Please try again.', 'error');
+        });
+        
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

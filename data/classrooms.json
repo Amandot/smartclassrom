@@ -1,0 +1,43 @@
+[
+  {
+    "id": "1757841258435",
+    "name": "Lecture Hall A",
+    "capacity": 50,
+    "type": "lecture",
+    "equipment": [
+      "whiteboard",
+      "projector"
+    ]
+  },
+  {
+    "id": "1757841285172",
+    "name": "Computer Lab 1",
+    "capacity": 30,
+    "type": "lab",
+    "equipment": [
+      "computers",
+      "projector"
+    ]
+  },
+  {
+    "id": "1757841285173",
+    "name": "Physics Lab",
+    "capacity": 25,
+    "type": "lab",
+    "equipment": [
+      "lab equipment",
+      "whiteboard"
+    ]
+  },
+  {
+    "id": "1757841285174",
+    "name": "Seminar Room",
+    "capacity": 20,
+    "type": "lecture",
+    "equipment": [
+      "whiteboard",
+      "projector",
+      "audio system"
+    ]
+  }
+]

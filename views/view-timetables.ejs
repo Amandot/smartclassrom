@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Timetables - Smart Classroom Scheduler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        .timetable {
+            border-collapse: separate;
+            border-spacing: 2px;
+        }
+        
+        .timetable th,
+        .timetable td {
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .timetable th {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .class-info {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-radius: 8px;
+            padding: 8px;
+            border: 1px solid #0ea5e9;
+        }
+        
+        .empty-slot {
+            background: #f9fafb;
+            color: #9ca3af;
+        }
+        
+        .time-slot {
+            background: #f3f4f6;
+            font-weight: 600;
+            color: #374151;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100" x-data="timetableViewer()">
+    <!-- Navigation -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-lg border-b border-gray-200 sticky top-0 z-40" x-data="{ mobileMenuOpen: false }">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-calendar-alt text-white text-lg"></i>
+                    </div>
+                    <div class="hidden md:block">
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                            Smart Classroom Scheduler
+                        </h1>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="/dashboard" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="/classrooms" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                        <i class="fas fa-door-open"></i>
+                        <span>Classrooms</span>
+                    </a>
+                    <a href="/faculty" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Faculty</span>
+                    </a>
+                    <a href="/subjects" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                        <i class="fas fa-book"></i>
+                        <span>Subjects</span>
+                    </a>
+                    <a href="/batches" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                        <i class="fas fa-users"></i>
+                        <span>Batches</span>
+                    </a>
+                    <a href="/generate-timetable" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
+                        <i class="fas fa-magic"></i>
+                        <span>Generate</span>
+                    </a>
+                    <a href="/view-timetables" class="px-4 py-2 rounded-lg text-blue-600 bg-blue-50 font-medium flex items-center space-x-2">
+                        <i class="fas fa-table"></i>
+                        <span>Timetables</span>
+                    </a>
+                </div>
+                
+                <!-- User Menu -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-3">
+                        <div class="text-sm text-gray-600">
+                            Welcome, <span class="font-semibold text-gray-900">admin</span>
+                        </div>
+                        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white text-sm"></i>
+                        </div>
+                    </div>
+                    <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center space-x-2">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="hidden md:inline">Logout</span>
+                    </a>
+                    
+                    <!-- Mobile menu button -->
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+                        <i class="fas fa-bars" x-show="!mobileMenuOpen"></i>
+                        <i class="fas fa-times" x-show="mobileMenuOpen"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div x-show="mobileMenuOpen" x-transition class="md:hidden py-4 border-t border-gray-200">
+                <div class="space-y-2">
+                    <a href="/dashboard" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-tachometer-alt mr-3"></i>Dashboard
+                    </a>
+                    <a href="/classrooms" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-door-open mr-3"></i>Classrooms
+                    </a>
+                    <a href="/faculty" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-chalkboard-teacher mr-3"></i>Faculty
+                    </a>
+                    <a href="/subjects" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-book mr-3"></i>Subjects
+                    </a>
+                    <a href="/batches" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-users mr-3"></i>Batches
+                    </a>
+                    <a href="/generate-timetable" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                        <i class="fas fa-magic mr-3"></i>Generate
+                    </a>
+                    <a href="/view-timetables" class="block px-4 py-2 rounded-lg text-blue-600 bg-blue-50 font-medium">
+                        <i class="fas fa-table mr-3"></i>Timetables
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="min-h-screen">
+        <!-- Header Section -->
+        <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center" data-aos="fade-up">
+                    <div class="w-20 h-20 bg-white/20 rounded-3xl flex items-center justify-center mx-auto mb-6 backdrop-blur-sm">
+                        <i class="fas fa-table text-4xl"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">View Timetables</h1>
+                    <p class="text-xl text-indigo-100 max-w-2xl mx-auto">
+                        Browse and manage all generated timetables for different batches and semesters.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Section -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <!-- Quick Actions -->
+            <div class="flex flex-col sm:flex-row gap-4 mb-8" data-aos="fade-up">
+                <a href="/generate-timetable" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200 transform hover:scale-105 flex items-center justify-center">
+                    <i class="fas fa-magic mr-2"></i>Generate New Timetable
+                </a>
+                <button @click="printAllTimetables" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-200 transform hover:scale-105 flex items-center justify-center">
+                    <i class="fas fa-print mr-2"></i>Print All
+                </button>
+                <button @click="exportTimetables" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-200 transform hover:scale-105 flex items-center justify-center">
+                    <i class="fas fa-download mr-2"></i>Export
+                </button>
+            </div>
+
+            <!-- Timetables List -->
+            <% if (timetables.length === 0) { %>
+                <!-- Empty State -->
+                <div class="text-center py-16" data-aos="fade-up">
+                    <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-table text-gray-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">No Timetables Generated Yet</h3>
+                    <p class="text-gray-600 mb-6">Start by generating your first timetable to get started.</p>
+                    <a href="/generate-timetable" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-3 rounded-xl font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-200 transform hover:scale-105 inline-flex items-center">
+                        <i class="fas fa-magic mr-2"></i>Generate First Timetable
+                    </a>
+                </div>
+            <% } else { %>
+                <!-- Timetables Grid -->
+                <div class="space-y-8" data-aos="fade-up" data-aos-delay="200">
+                    <% timetables.forEach((timetable, index) => { %>
+                        <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-all duration-300" 
+                             data-aos="fade-up" data-aos-delay="<%= (index + 1) * 100 %>">
+                            <!-- Timetable Header -->
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center">
+                                    <div class="w-12 h-12 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center mr-4">
+                                        <i class="fas fa-table text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-2xl font-bold text-gray-900"><%= timetable.batchName %></h3>
+                                        <p class="text-sm text-gray-600">Generated on: <%= new Date(timetable.generatedAt).toLocaleString() %></p>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-3">
+                                    <button @click="printTimetable('<%= timetable.id %>')" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <i class="fas fa-print mr-2"></i>Print
+                                    </button>
+                                    <button @click="exportTimetable('<%= timetable.id %>')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <i class="fas fa-download mr-2"></i>Export
+                                    </button>
+                                    <button @click="deleteTimetable('<%= timetable.id %>')" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors">
+                                        <i class="fas fa-trash mr-2"></i>Delete
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Timetable Table -->
+                            <div class="overflow-x-auto">
+                                <table class="timetable w-full">
+                                    <thead>
+                                        <tr>
+                                            <th class="px-4 py-3">Time</th>
+                                            <th class="px-4 py-3">Monday</th>
+                                            <th class="px-4 py-3">Tuesday</th>
+                                            <th class="px-4 py-3">Wednesday</th>
+                                            <th class="px-4 py-3">Thursday</th>
+                                            <th class="px-4 py-3">Friday</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <% const timeSlots = ['09:00-10:00', '10:00-11:00', '11:30-12:30', '12:30-13:30', '14:30-15:30', '15:30-16:30']; %>
+                                        <% const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']; %>
+                                        <% timeSlots.forEach(slot => { %>
+                                            <tr>
+                                                <td class="time-slot px-4 py-3 font-semibold"><%= slot %></td>
+                                                <% days.forEach(day => { %>
+                                                    <% const classInfo = timetable.schedule[day] && timetable.schedule[day][slot]; %>
+                                                    <% if (classInfo) { %>
+                                                        <td class="class-info px-4 py-3">
+                                                            <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-3 border border-blue-200">
+                                                                <div class="font-semibold text-gray-900 text-sm mb-1"><%= classInfo.subject %></div>
+                                                                <div class="text-xs text-gray-600 mb-1">
+                                                                    <i class="fas fa-user mr-1"></i><%= classInfo.faculty %>
+                                                                </div>
+                                                                <div class="text-xs text-gray-600">
+                                                                    <i class="fas fa-door-open mr-1"></i><%= classInfo.classroom %>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    <% } else { %>
+                                                        <td class="empty-slot px-4 py-3 text-gray-400 text-sm">Free</td>
+                                                    <% } %>
+                                                <% }); %>
+                                            </tr>
+                                        <% }); %>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    <% }); %>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+    <script>
+        function timetableViewer() {
+            return {
+                printTimetable(timetableId) {
+                    const timetableElement = document.querySelector(`[data-timetable-id="${timetableId}"]`);
+                    if (timetableElement) {
+                        const printContent = timetableElement.innerHTML;
+                        const printWindow = window.open('', '_blank');
+                        printWindow.document.write(`
+                            <html>
+                                <head>
+                                    <title>Timetable - ${timetableElement.querySelector('h3').textContent}</title>
+                                    <style>
+                                        body { font-family: Arial, sans-serif; margin: 20px; }
+                                        .timetable { border-collapse: collapse; width: 100%; }
+                                        .timetable th, .timetable td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+                                        .timetable th { background-color: #3b82f6; color: white; }
+                                        .class-info { background-color: #f0f9ff; }
+                                        .time-slot { background-color: #f3f4f6; font-weight: bold; }
+                                    </style>
+                                </head>
+                                <body>
+                                    <h1>Timetable - ${timetableElement.querySelector('h3').textContent}</h1>
+                                    ${printContent}
+                                </body>
+                            </html>
+                        `);
+                        printWindow.document.close();
+                        printWindow.print();
+                    }
+                },
+                
+                printAllTimetables() {
+                    window.print();
+                },
+                
+                exportTimetable(timetableId) {
+                    // Simple CSV export functionality
+                    const timetableElement = document.querySelector(`[data-timetable-id="${timetableId}"]`);
+                    if (timetableElement) {
+                        const table = timetableElement.querySelector('.timetable');
+                        const csv = this.tableToCSV(table);
+                        this.downloadCSV(csv, `timetable-${timetableId}.csv`);
+                    }
+                },
+                
+                exportTimetables() {
+                    // Export all timetables
+                    const allTables = document.querySelectorAll('.timetable');
+                    let allCSV = '';
+                    allTables.forEach((table, index) => {
+                        allCSV += this.tableToCSV(table);
+                        if (index < allTables.length - 1) allCSV += '\n\n';
+                    });
+                    this.downloadCSV(allCSV, 'all-timetables.csv');
+                },
+                
+                tableToCSV(table) {
+                    const rows = Array.from(table.querySelectorAll('tr'));
+                    return rows.map(row => {
+                        const cells = Array.from(row.querySelectorAll('th, td'));
+                        return cells.map(cell => {
+                            const text = cell.textContent.trim();
+                            return `"${text.replace(/"/g, '""')}"`;
+                        }).join(',');
+                    }).join('\n');
+                },
+                
+                downloadCSV(csv, filename) {
+                    const blob = new Blob([csv], { type: 'text/csv' });
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                },
+                
+                deleteTimetable(timetableId) {
+                    if (confirm('Are you sure you want to delete this timetable?')) {
+                        // Here you would typically make an API call to delete the timetable
+                        console.log('Deleting timetable:', timetableId);
+                        // For now, just show an alert
+                        alert('Timetable deletion functionality would be implemented here.');
+                    }
+                }
+            }
+        }
+        
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>
