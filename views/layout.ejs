@@ -4,26 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= title || 'Smart Classroom Scheduler' %></title>
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Alpine.js for interactivity -->
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    
+
     <!-- Barba.js for page transitions -->
     <script src="https://unpkg.com/@barba/core"></script>
-    
+
     <!-- Chart.js for data visualization -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
+
     <!-- AOS (Animate On Scroll) -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    
+
     <!-- GSAP for smooth animations -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    
+
     <!-- Custom Tailwind Config -->
     <script>
         tailwind.config = {
@@ -89,56 +89,56 @@
             }
         }
     </script>
-    
+
     <!-- Custom Styles -->
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        
+
         .barba-transition {
             opacity: 0;
         }
-        
+
         .barba-transition-active {
             transition: opacity 0.3s ease;
         }
-        
+
         .barba-transition-complete {
             opacity: 1;
         }
-        
+
         .glass-effect {
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.2);
         }
-        
+
         .gradient-bg {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         }
-        
+
         .card-hover {
             transition: all 0.3s ease;
         }
-        
+
         .card-hover:hover {
             transform: translateY(-4px);
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
-        
+
         .timetable-cell {
             transition: all 0.2s ease;
         }
-        
+
         .timetable-cell:hover {
             transform: scale(1.02);
             z-index: 10;
         }
-        
+
         .nav-link {
             position: relative;
             overflow: hidden;
         }
-        
+
         .nav-link::before {
             content: '';
             position: absolute;
@@ -149,7 +149,7 @@
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
             transition: left 0.5s;
         }
-        
+
         .nav-link:hover::before {
             left: 100%;
         }
@@ -175,7 +175,7 @@
                                 </h1>
                             </div>
                         </div>
-                        
+
                         <!-- Desktop Navigation -->
                         <div class="hidden md:flex items-center space-x-1">
                             <a href="/dashboard" class="nav-link px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
@@ -206,8 +206,16 @@
                                 <i class="fas fa-table"></i>
                                 <span>Timetables</span>
                             </a>
+                            <a href="/absences" class="nav-link px-4 py-2 rounded-lg text-gray-700 hover:bg-orange-50 hover:text-orange-600 transition-all duration-200 flex items-center space-x-2">
+                                <i class="fas fa-user-times"></i>
+                                <span>Absences</span>
+                            </a>
+                            <a href="/substitutes" class="nav-link px-4 py-2 rounded-lg text-gray-700 hover:bg-green-50 hover:text-green-600 transition-all duration-200 flex items-center space-x-2">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Substitutes</span>
+                            </a>
                         </div>
-                        
+
                         <!-- User Menu -->
                         <div class="flex items-center space-x-4">
                             <div class="hidden md:flex items-center space-x-3">
@@ -222,7 +230,7 @@
                                 <i class="fas fa-sign-out-alt"></i>
                                 <span class="hidden md:inline">Logout</span>
                             </a>
-                            
+
                             <!-- Mobile menu button -->
                             <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
                                 <i class="fas fa-bars" x-show="!mobileMenuOpen"></i>
@@ -230,7 +238,7 @@
                             </button>
                         </div>
                     </div>
-                    
+
                     <!-- Mobile Navigation -->
                     <div x-show="mobileMenuOpen" x-transition class="md:hidden py-4 border-t border-gray-200">
                         <div class="space-y-2">
@@ -255,18 +263,24 @@
                             <a href="/view-timetables" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
                                 <i class="fas fa-table mr-3"></i>Timetables
                             </a>
+                            <a href="/absences" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-orange-50 hover:text-orange-600 transition-colors">
+                                <i class="fas fa-user-times mr-3"></i>Absences
+                            </a>
+                            <a href="/substitutes" class="block px-4 py-2 rounded-lg text-gray-700 hover:bg-green-50 hover:text-green-600 transition-colors">
+                                <i class="fas fa-user-plus mr-3"></i>Substitutes
+                            </a>
                         </div>
                     </div>
                 </div>
             </nav>
         <% } %>
-        
+
         <!-- Main Content -->
         <main class="min-h-screen">
             <%- body %>
         </main>
     </div>
-    
+
     <!-- Loading Spinner -->
     <div id="loading-spinner" class="fixed inset-0 bg-white/90 backdrop-blur-sm flex items-center justify-center z-50 hidden">
         <div class="text-center">
@@ -274,7 +288,7 @@
             <p class="text-gray-600 font-medium">Loading...</p>
         </div>
     </div>
-    
+
     <!-- Notification Toast -->
     <div id="toast" class="fixed top-4 right-4 z-50 transform translate-x-full transition-all duration-300" x-data="{ show: false }" x-show="show" x-transition>
         <div class="bg-white rounded-xl shadow-2xl p-4 border-l-4 border-green-500 max-w-sm">
@@ -293,7 +307,7 @@
             </div>
         </div>
     </div>
-    
+
     <script>
         // Initialize AOS
         AOS.init({
@@ -301,7 +315,7 @@
             once: true,
             offset: 100
         });
-        
+
         // Initialize Barba.js with GSAP
         barba.init({
             transitions: [{
@@ -322,15 +336,15 @@
                 }
             }]
         });
-        
+
         // Toast notification functions
         function showToast(message, type = 'success') {
             const toast = document.getElementById('toast');
             const messageEl = document.getElementById('toast-message');
             const iconEl = toast.querySelector('i');
-            
+
             messageEl.textContent = message;
-            
+
             if (type === 'success') {
                 iconEl.className = 'fas fa-check-circle text-green-500 text-xl';
                 toast.querySelector('.border-l-4').className = 'border-l-4 border-green-500';
@@ -341,33 +355,33 @@
                 iconEl.className = 'fas fa-exclamation-triangle text-yellow-500 text-xl';
                 toast.querySelector('.border-l-4').className = 'border-l-4 border-yellow-500';
             }
-            
+
             // Show toast using Alpine.js
             Alpine.store('toast', { show: true });
             setTimeout(() => {
                 Alpine.store('toast', { show: false });
             }, 3000);
         }
-        
+
         function hideToast() {
             Alpine.store('toast', { show: false });
         }
-        
+
         // Loading spinner functions
         function showLoading() {
             document.getElementById('loading-spinner').classList.remove('hidden');
         }
-        
+
         function hideLoading() {
             document.getElementById('loading-spinner').classList.add('hidden');
         }
-        
+
         // Global error handler
         window.addEventListener('error', function(e) {
             console.error('Global error:', e.error);
             showToast('An error occurred. Please try again.', 'error');
         });
-        
+
         // Add smooth scrolling
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {

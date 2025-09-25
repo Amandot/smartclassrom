@@ -12,11 +12,11 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        
+
         .floating {
             animation: float 6s ease-in-out infinite;
         }
-        
+
         @keyframes float {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-20px); }
@@ -27,79 +27,88 @@
     <!-- Navigation -->
     <nav class="bg-white/80 backdrop-blur-md shadow-lg border-b border-gray-200 sticky top-0 z-40" x-data="{ mobileMenuOpen: false }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
+            <div class="flex items-center justify-between h-16">
                 <!-- Logo -->
-                <div class="flex items-center space-x-3">
-                    <div class="flex-shrink-0">
-                        <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
-                            <i class="fas fa-calendar-alt text-white text-lg"></i>
-                        </div>
+                <div class="flex items-center space-x-3 flex-shrink-0">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-calendar-alt text-white text-lg"></i>
                     </div>
-                    <div class="hidden md:block">
-                        <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                            Smart Classroom Scheduler
-                        </h1>
-                    </div>
+                    <h1 class="text-sm md:text-lg font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent whitespace-nowrap">
+                        Smart Classroom Scheduler
+                    </h1>
                 </div>
-                
+
                 <!-- Desktop Navigation -->
-                <div class="hidden md:flex items-center space-x-1">
-                    <a href="/dashboard" class="px-4 py-2 rounded-lg text-blue-600 bg-blue-50 font-medium flex items-center space-x-2">
-                        <i class="fas fa-tachometer-alt"></i>
-                        <span>Dashboard</span>
+                <div class="hidden lg:flex items-center space-x-1 flex-shrink-0">
+                    <a href="/dashboard" class="px-2 py-2 rounded-lg text-blue-600 bg-blue-50 font-medium flex items-center space-x-1">
+                        <i class="fas fa-tachometer-alt text-sm"></i>
+                        <span class="text-sm">Dashboard</span>
                     </a>
-                    <a href="/classrooms" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
-                        <i class="fas fa-door-open"></i>
-                        <span>Classrooms</span>
+                    <a href="/classrooms" class="px-2 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-1">
+                        <i class="fas fa-door-open text-sm"></i>
+                        <span class="text-sm">Rooms</span>
                     </a>
-                    <a href="/faculty" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
-                        <i class="fas fa-chalkboard-teacher"></i>
-                        <span>Faculty</span>
+                    <a href="/faculty" class="px-2 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-1">
+                        <i class="fas fa-chalkboard-teacher text-sm"></i>
+                        <span class="text-sm">Faculty</span>
                     </a>
-                    <a href="/subjects" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
-                        <i class="fas fa-book"></i>
-                        <span>Subjects</span>
+                    <a href="/subjects" class="px-2 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-1">
+                        <i class="fas fa-book text-sm"></i>
+                        <span class="text-sm">Subjects</span>
                     </a>
-                    <a href="/batches" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
-                        <i class="fas fa-users"></i>
-                        <span>Batches</span>
+                    <a href="/batches" class="px-2 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-1">
+                        <i class="fas fa-users text-sm"></i>
+                        <span class="text-sm">Batches</span>
                     </a>
-                    <a href="/generate-timetable" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
-                        <i class="fas fa-magic"></i>
-                        <span>Generate</span>
+                    <a href="/generate-timetable" class="px-2 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-1">
+                        <i class="fas fa-magic text-sm"></i>
+                        <span class="text-sm">Generate</span>
                     </a>
-                    <a href="/view-timetables" class="px-4 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-2">
-                        <i class="fas fa-table"></i>
-                        <span>Timetables</span>
+                    <a href="/view-timetables" class="px-2 py-2 rounded-lg text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-all duration-200 flex items-center space-x-1">
+                        <i class="fas fa-table text-sm"></i>
+                        <span class="text-sm">Tables</span>
                     </a>
                 </div>
-                
+
                 <!-- User Menu -->
-                <div class="flex items-center space-x-4">
-                    <div class="hidden md:flex items-center space-x-3">
-                        <div class="text-sm text-gray-600">
-                            Welcome, <span class="font-semibold text-gray-900">admin</span>
+                <div class="flex items-center space-x-2 flex-shrink-0">
+                    <!-- User Info Container -->
+                    <div class="hidden md:flex items-center bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl px-3 py-2 space-x-2 border border-blue-100">
+                        <div class="w-7 h-7 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-white text-xs"></i>
                         </div>
-                        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
-                            <i class="fas fa-user text-white text-sm"></i>
+                        <div class="text-xs">
+                            <span class="text-gray-600">Welcome,</span>
+                            <span class="font-semibold text-gray-900 ml-1">admin</span>
                         </div>
                     </div>
-                    <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors duration-200 flex items-center space-x-2">
-                        <i class="fas fa-sign-out-alt"></i>
-                        <span class="hidden md:inline">Logout</span>
+                    <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white px-3 py-2 rounded-lg transition-colors duration-200 flex items-center space-x-1 shadow-md hover:shadow-lg">
+                        <i class="fas fa-sign-out-alt text-sm"></i>
+                        <span class="hidden lg:inline text-sm">Logout</span>
                     </a>
-                    
+
                     <!-- Mobile menu button -->
-                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
                         <i class="fas fa-bars" x-show="!mobileMenuOpen"></i>
                         <i class="fas fa-times" x-show="mobileMenuOpen"></i>
                     </button>
                 </div>
             </div>
-            
+
             <!-- Mobile Navigation -->
             <div x-show="mobileMenuOpen" x-transition class="md:hidden py-4 border-t border-gray-200">
-                <div class="space-y-2">
+                <!-- Mobile User Info -->
+                <div class="flex items-center bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl px-4 py-3 mx-4 mb-4 space-x-3 border border-blue-100">
+                    <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white text-sm"></i>
+                    </div>
+                    <div class="text-sm">
+                        <span class="text-gray-600">Welcome,</span>
+                        <span class="font-semibold text-gray-900 ml-1">admin</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2 px-4">
                     <a href="/dashboard" class="block px-4 py-2 rounded-lg text-blue-600 bg-blue-50 font-medium">
                         <i class="fas fa-tachometer-alt mr-3"></i>Dashboard
                     </a>
@@ -149,7 +158,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Floating Elements -->
             <div class="absolute top-20 left-10 floating">
                 <div class="w-20 h-20 bg-white/10 rounded-full backdrop-blur-sm"></div>
@@ -249,7 +258,7 @@
                                 <p class="text-sm text-gray-600">Create a new classroom with equipment</p>
                             </div>
                         </a>
-                        
+
                         <a href="/faculty" class="flex items-center p-4 bg-green-50 rounded-xl hover:bg-green-100 transition-colors group">
                             <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-user-plus text-white"></i>
@@ -259,7 +268,7 @@
                                 <p class="text-sm text-gray-600">Register a new faculty member</p>
                             </div>
                         </a>
-                        
+
                         <a href="/subjects" class="flex items-center p-4 bg-purple-50 rounded-xl hover:bg-purple-100 transition-colors group">
                             <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-book-open text-white"></i>
@@ -269,7 +278,7 @@
                                 <p class="text-sm text-gray-600">Create a new subject with requirements</p>
                             </div>
                         </a>
-                        
+
                         <a href="/batches" class="flex items-center p-4 bg-orange-50 rounded-xl hover:bg-orange-100 transition-colors group">
                             <div class="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center mr-4 group-hover:scale-110 transition-transform">
                                 <i class="fas fa-users-cog text-white"></i>
@@ -295,7 +304,7 @@
                                 <p class="text-xs text-gray-500">2 hours ago</p>
                             </div>
                         </div>
-                        
+
                         <div class="flex items-center p-3 bg-gray-50 rounded-lg">
                             <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3">
                                 <i class="fas fa-plus text-white text-sm"></i>
@@ -305,7 +314,7 @@
                                 <p class="text-xs text-gray-500">4 hours ago</p>
                             </div>
                         </div>
-                        
+
                         <div class="flex items-center p-3 bg-gray-50 rounded-lg">
                             <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center mr-3">
                                 <i class="fas fa-user text-white text-sm"></i>
@@ -315,7 +324,7 @@
                                 <p class="text-xs text-gray-500">1 day ago</p>
                             </div>
                         </div>
-                        
+
                         <div class="flex items-center p-3 bg-gray-50 rounded-lg">
                             <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center mr-3">
                                 <i class="fas fa-book text-white text-sm"></i>
@@ -359,11 +368,11 @@
                     subjects: 5,
                     batches: 3
                 },
-                
+
                 init() {
                     this.initCharts();
                 },
-                
+
                 initCharts() {
                     // Classroom Utilization Chart
                     const classroomCtx = document.getElementById('classroomChart').getContext('2d');
@@ -442,7 +451,7 @@
                 }
             }
         }
-        
+
         // Initialize AOS
         AOS.init({
             duration: 800,

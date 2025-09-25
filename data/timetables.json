@@ -81,5 +81,88 @@
         "15:30-16:30": null
       }
     }
+  },
+  {
+    "id": "1757873963384",
+    "batchId": "1757841533133",
+    "batchName": "CHEM2025",
+    "generatedAt": "2025-09-14T18:19:23.384Z",
+    "schedule": {
+      "Monday": {
+        "09:00-10:00": {
+          "subject": "Mathematics",
+          "faculty": "Dr. Smith",
+          "classroom": "Lecture Hall A",
+          "batch": "CHEM2025"
+        },
+        "10:00-11:00": {
+          "subject": "Mathematics",
+          "faculty": "Dr. Smith",
+          "classroom": "Lecture Hall A",
+          "batch": "CHEM2025"
+        },
+        "11:30-12:30": {
+          "subject": "Mathematics",
+          "faculty": "Dr. Smith",
+          "classroom": "Lecture Hall A",
+          "batch": "CHEM2025"
+        },
+        "12:30-13:30": {
+          "subject": "Mathematics",
+          "faculty": "Dr. Smith",
+          "classroom": "Lecture Hall A",
+          "batch": "CHEM2025"
+        },
+        "14:30-15:30": {
+          "subject": "Chemistry",
+          "faculty": "Prof. Davis",
+          "classroom": "Lecture Hall A",
+          "batch": "CHEM2025"
+        },
+        "15:30-16:30": null
+      },
+      "Tuesday": {
+        "09:00-10:00": {
+          "subject": "Chemistry",
+          "faculty": "Prof. Davis",
+          "classroom": "Lecture Hall A",
+          "batch": "CHEM2025"
+        },
+        "10:00-11:00": {
+          "subject": "Chemistry",
+          "faculty": "Prof. Davis",
+          "classroom": "Lecture Hall A",
+          "batch": "CHEM2025"
+        },
+        "11:30-12:30": null,
+        "12:30-13:30": null,
+        "14:30-15:30": null,
+        "15:30-16:30": null
+      },
+      "Wednesday": {
+        "09:00-10:00": null,
+        "10:00-11:00": null,
+        "11:30-12:30": null,
+        "12:30-13:30": null,
+        "14:30-15:30": null,
+        "15:30-16:30": null
+      },
+      "Thursday": {
+        "09:00-10:00": null,
+        "10:00-11:00": null,
+        "11:30-12:30": null,
+        "12:30-13:30": null,
+        "14:30-15:30": null,
+        "15:30-16:30": null
+      },
+      "Friday": {
+        "09:00-10:00": null,
+        "10:00-11:00": null,
+        "11:30-12:30": null,
+        "12:30-13:30": null,
+        "14:30-15:30": null,
+        "15:30-16:30": null
+      }
+    }
   }
 ]
