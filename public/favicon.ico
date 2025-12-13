@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="16" cy="16" r="15" fill="url(#grad1)" stroke="#1e40af" stroke-width="1"/>
+  
+  <!-- Calendar grid -->
+  <rect x="6" y="8" width="20" height="16" rx="2" fill="white" opacity="0.95"/>
+  
+  <!-- Calendar header -->
+  <rect x="6" y="8" width="20" height="4" rx="2" fill="#1e40af"/>
+  
+  <!-- Calendar holes -->
+  <circle cx="9" cy="7" r="1" fill="#64748b"/>
+  <circle cx="23" cy="7" r="1" fill="#64748b"/>
+  
+  <!-- Grid lines -->
+  <line x1="10" y1="12" x2="10" y2="24" stroke="#e2e8f0" stroke-width="0.5"/>
+  <line x1="14" y1="12" x2="14" y2="24" stroke="#e2e8f0" stroke-width="0.5"/>
+  <line x1="18" y1="12" x2="18" y2="24" stroke="#e2e8f0" stroke-width="0.5"/>
+  <line x1="22" y1="12" x2="22" y2="24" stroke="#e2e8f0" stroke-width="0.5"/>
+  
+  <line x1="6" y1="16" x2="26" y2="16" stroke="#e2e8f0" stroke-width="0.5"/>
+  <line x1="6" y1="20" x2="26" y2="20" stroke="#e2e8f0" stroke-width="0.5"/>
+  
+  <!-- Schedule blocks -->
+  <rect x="7" y="13" width="2.5" height="2.5" rx="0.3" fill="#3b82f6" opacity="0.8"/>
+  <rect x="15" y="13" width="2.5" height="2.5" rx="0.3" fill="#8b5cf6" opacity="0.8"/>
+  <rect x="11" y="17" width="2.5" height="2.5" rx="0.3" fill="#06b6d4" opacity="0.8"/>
+  <rect x="19" y="17" width="2.5" height="2.5" rx="0.3" fill="#10b981" opacity="0.8"/>
+  <rect x="7" y="21" width="2.5" height="2.5" rx="0.3" fill="#f59e0b" opacity="0.8"/>
+  
+  <!-- Clock icon overlay -->
+  <circle cx="24" cy="10" r="3" fill="white" stroke="#1e40af" stroke-width="0.5"/>
+  <line x1="24" y1="8" x2="24" y2="10" stroke="#1e40af" stroke-width="0.5"/>
+  <line x1="24" y1="10" x2="25" y2="11" stroke="#1e40af" stroke-width="0.5"/>
+</svg>

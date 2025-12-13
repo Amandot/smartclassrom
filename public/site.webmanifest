@@ -1,0 +1,16 @@
+{
+    "name": "Smart Classroom Scheduler",
+    "short_name": "Scheduler",
+    "description": "Intelligent classroom scheduling and absence management system",
+    "icons": [
+        {
+            "src": "/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ],
+    "theme_color": "#3b82f6",
+    "background_color": "#ffffff",
+    "display": "standalone",
+    "start_url": "/dashboard"
+}
