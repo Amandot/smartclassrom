@@ -23,9 +23,6 @@ app.use(
   }),
 );
 
-// Initialize demo data for Vercel
-initializeDemoData();
-
 // Helper function to read JSON data
 function readJSONData(filename) {
   try {
@@ -145,6 +142,9 @@ function initializeDemoData() {
     global.memoryStore['absences.json'] = [];
   }
 }
+
+// Initialize demo data for Vercel
+initializeDemoData();
 
 // Authentication middleware
 function requireAuth(req, res, next) {
