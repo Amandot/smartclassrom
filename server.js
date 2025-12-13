@@ -23,9 +23,18 @@ app.use(
   }),
 );
 
+// Initialize demo data for Vercel
+initializeDemoData();
+
 // Helper function to read JSON data
 function readJSONData(filename) {
   try {
+    // First check memory store (for Vercel compatibility)
+    if (global.memoryStore && global.memoryStore[filename]) {
+      return global.memoryStore[filename];
+    }
+    
+    // Then try to read from file system (works locally)
     const filePath = path.join(__dirname, "data", filename);
     if (fs.existsSync(filePath)) {
       const data = fs.readFileSync(filePath, "utf8");
@@ -41,12 +50,99 @@ function readJSONData(filename) {
 // Helper function to write JSON data
 function writeJSONData(filename, data) {
   try {
-    const filePath = path.join(__dirname, "data", filename);
-    fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
+    // In Vercel, we can't write to filesystem
+    // For demo purposes, we'll just log the data
+    // In production, you'd want to use a database
+    console.log(`Would write to ${filename}:`, JSON.stringify(data, null, 2));
+    
+    // For now, we'll store in memory (will reset on each function call)
+    // This is just for demo - use a proper database in production
+    if (!global.memoryStore) {
+      global.memoryStore = {};
+    }
+    global.memoryStore[filename] = data;
     return true;
   } catch (error) {
     console.error(`Error writing ${filename}:`, error);
     return false;
+  }
+}
+
+// Initialize demo data for Vercel deployment
+function initializeDemoData() {
+  if (!global.memoryStore) {
+    global.memoryStore = {};
+  }
+  
+  // Initialize with some demo data if empty
+  if (!global.memoryStore['classrooms.json']) {
+    global.memoryStore['classrooms.json'] = [
+      {
+        id: "1",
+        name: "Room 101",
+        capacity: 30,
+        type: "Lecture Hall",
+        equipment: ["Projector", "Whiteboard", "Audio System"]
+      },
+      {
+        id: "2", 
+        name: "Lab 201",
+        capacity: 25,
+        type: "Computer Lab",
+        equipment: ["Computers", "Projector", "Network"]
+      }
+    ];
+  }
+  
+  if (!global.memoryStore['faculty.json']) {
+    global.memoryStore['faculty.json'] = [
+      {
+        id: "1",
+        name: "Dr. John Smith",
+        email: "john.smith@university.edu",
+        subjects: ["Mathematics", "Statistics"],
+        maxHoursPerDay: 6,
+        availableDays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        isSubstitute: true,
+        substituteSubjects: ["Mathematics"],
+        substitutePriority: 1,
+        maxSubstituteHours: 4
+      }
+    ];
+  }
+  
+  if (!global.memoryStore['subjects.json']) {
+    global.memoryStore['subjects.json'] = [
+      {
+        id: "1",
+        name: "Mathematics",
+        code: "MATH101",
+        hoursPerWeek: 4,
+        type: "Core",
+        requiredEquipment: ["Whiteboard", "Projector"]
+      }
+    ];
+  }
+  
+  if (!global.memoryStore['batches.json']) {
+    global.memoryStore['batches.json'] = [
+      {
+        id: "1",
+        name: "CS-2024-A",
+        year: "2024",
+        semester: "1",
+        studentCount: 30,
+        subjects: ["1"]
+      }
+    ];
+  }
+  
+  if (!global.memoryStore['timetables.json']) {
+    global.memoryStore['timetables.json'] = [];
+  }
+  
+  if (!global.memoryStore['absences.json']) {
+    global.memoryStore['absences.json'] = [];
   }
 }
 
@@ -58,6 +154,24 @@ function requireAuth(req, res, next) {
     res.redirect("/login");
   }
 }
+
+// Health check route
+app.get("/health", (req, res) => {
+  res.json({ 
+    status: "OK", 
+    timestamp: new Date().toISOString(),
+    environment: process.env.NODE_ENV || "development"
+  });
+});
+
+// Debug route to check data
+app.get("/api/debug", (req, res) => {
+  res.json({
+    memoryStore: global.memoryStore || {},
+    classrooms: readJSONData("classrooms.json"),
+    faculty: readJSONData("faculty.json")
+  });
+});
 
 // Routes
 app.get("/", (req, res) => {
@@ -704,6 +818,12 @@ function calculateSubstituteScore(substitute, absence) {
   return score;
 }
 
-app.listen(PORT, () => {
-  console.log(`Smart Classroom Scheduler running on http://localhost:${PORT}`);
-});
+// For Vercel deployment
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`Smart Classroom Scheduler running on http://localhost:${PORT}`);
+  });
+}
+
+// Export for Vercel
+module.exports = app;

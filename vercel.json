@@ -2,11 +2,23 @@
   "version": 2,
   "builds": [
     {
-      "src": "app.js",
+      "src": "server.js",
       "use": "@vercel/node"
     }
   ],
   "routes": [
+    {
+      "src": "/favicon.svg",
+      "dest": "/public/favicon.svg"
+    },
+    {
+      "src": "/site.webmanifest",
+      "dest": "/public/site.webmanifest"
+    },
+    {
+      "src": "/favicon-generator.html",
+      "dest": "/public/favicon-generator.html"
+    },
     {
       "src": "/(.*)",
       "dest": "server.js"
