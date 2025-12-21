@@ -175,10 +175,15 @@ app.get("/api/debug", (req, res) => {
 
 // Routes
 app.get("/", (req, res) => {
-  if (req.session && req.session.authenticated) {
-    res.redirect("/dashboard");
-  } else {
-    res.redirect("/login");
+  try {
+    if (req.session && req.session.authenticated) {
+      res.redirect("/dashboard");
+    } else {
+      res.redirect("/login");
+    }
+  } catch (error) {
+    console.error("Error in root route:", error);
+    res.status(500).json({ error: "Internal server error", details: error.message });
   }
 });
 
@@ -824,6 +829,16 @@ if (process.env.NODE_ENV !== 'production') {
     console.log(`Smart Classroom Scheduler running on http://localhost:${PORT}`);
   });
 }
+
+// Global error handler
+app.use((err, req, res, next) => {
+  console.error('Global error handler:', err);
+  res.status(500).json({ 
+    error: 'Internal Server Error', 
+    message: err.message,
+    stack: process.env.NODE_ENV === 'development' ? err.stack : undefined
+  });
+});
 
 // Export for Vercel
 module.exports = app;
